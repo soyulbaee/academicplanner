@@ -626,6 +626,76 @@ button { font-family: 'Inter', sans-serif; }
   .panel { padding: 24px 20px 40px; }
   .planner-wrap { flex-direction: column; }
   .checklist { width: 100%; position: static; }
+
+  /* ── Tracker: card layout on mobile ── */
+  .th-row { display: none; }
+
+  .task-row {
+    display: block !important;
+    border: 0.5px solid var(--gray-2);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    min-height: unset;
+  }
+  .task-row:last-child { border-bottom: 0.5px solid var(--gray-2) !important; }
+  .task-row > div { display: block; padding: 0; }
+
+  /* Row 1: name + delete button */
+  .task-name {
+    font-size: 14px; font-weight: 500;
+    display: flex !important; align-items: flex-start;
+    justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .drag-handle { display: none; }
+
+  /* Row 2: status badge */
+  .task-row > div:nth-child(2) {
+    margin-bottom: 10px;
+  }
+
+  /* Rows 3-5: course, due, type — 2-col grid */
+  .task-row > div:nth-child(3),
+  .task-row > div:nth-child(4),
+  .task-row > div:nth-child(5) {
+    display: inline-flex !important;
+    flex-direction: column; gap: 2px;
+    width: 50%; vertical-align: top;
+    margin-bottom: 8px;
+  }
+  .task-row > div:nth-child(3)::before { content: 'COURSE'; font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: var(--gray-1); }
+  .task-row > div:nth-child(4)::before { content: 'DUE'; font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: var(--gray-1); }
+  .task-row > div:nth-child(5)::before { content: 'TYPE'; font-size: 9px; font-weight: 600; letter-spacing: 0.8px; color: var(--gray-1); }
+
+  /* Calendar checkbox row */
+  .task-row > div:nth-child(6) {
+    display: flex !important; align-items: center; gap: 8px;
+    margin-top: 4px; font-size: 11px; color: var(--gray-1);
+  }
+  .task-row > div:nth-child(6)::before { content: 'Pin to calendar'; font-size: 11px; color: var(--gray-1); }
+
+  /* Delete button — move inline with title */
+  .task-row > div:nth-child(7) {
+    display: none !important;
+  }
+  .task-name .task-del { display: flex; }
+
+  /* Quick-add: stack vertically */
+  .quick-add-row {
+    flex-direction: column; align-items: stretch;
+  }
+  .quick-add-row input, .quick-add-row select {
+    border-right: none !important;
+    border-bottom: 1px solid var(--gray-2);
+  }
+  .qa-type-wrap {
+    flex: unset; border-right: none; padding-right: 0;
+    border-bottom: 1px solid var(--gray-2);
+  }
+  .quick-add-row .qa-btn {
+    text-align: center; padding: 12px;
+  }
 }
 @media (max-width: 480px) {
   .topbar { padding: 0 18px; }
